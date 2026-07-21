@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#030712"/>
+      <stop offset="50%" stop-color="#0b1329"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="cyanBlue" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#06b6d4"/>
+      <stop offset="50%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#2563eb"/>
+    </linearGradient>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="20" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+    <filter id="softBlur">
+      <feGaussianBlur stdDeviation="50"/>
+    </filter>
+  </defs>
+
+  <!-- Background Base -->
+  <rect width="800" height="450" fill="url(#bgGrad)"/>
+
+  <!-- Ambient Glow -->
+  <circle cx="360" cy="210" r="160" fill="#06b6d4" opacity="0.15" filter="url(#softBlur)"/>
+  <circle cx="440" cy="240" r="140" fill="#2563eb" opacity="0.15" filter="url(#softBlur)"/>
+
+  <!-- Search Beam Concept -->
+  <path d="M 360 210 L 680 90 L 680 330 Z" fill="url(#cyanBlue)" opacity="0.08" filter="url(#softBlur)"/>
+
+  <!-- Main 3D Search Icon Concept (No Text, No Data) -->
+  <g transform="translate(360, 210)" filter="url(#glow)">
+    <!-- Outer Glass Ring -->
+    <circle r="75" fill="none" stroke="url(#cyanBlue)" stroke-width="8" opacity="0.9"/>
+    <circle r="60" fill="rgba(6, 182, 212, 0.1)" stroke="#38bdf8" stroke-width="2"/>
+    
+    <!-- Magnifier Handle -->
+    <path d="M 53 53 L 110 110" stroke="url(#cyanBlue)" stroke-width="14" stroke-linecap="round"/>
+    
+    <!-- Inner Lens Sparkle -->
+    <circle cx="-15" cy="-15" r="12" fill="#ffffff" opacity="0.6"/>
+  </g>
+
+  <!-- Floating Light Particles -->
+  <circle cx="200" cy="120" r="6" fill="#38bdf8" opacity="0.7"/>
+  <circle cx="600" cy="160" r="8" fill="#06b6d4" opacity="0.8" filter="url(#glow)"/>
+  <circle cx="560" cy="280" r="10" fill="#2563eb" opacity="0.6"/>
+  <circle cx="230" cy="310" r="7" fill="#38bdf8" opacity="0.5"/>
+</svg>
